@@ -1,0 +1,160 @@
+!
+!	FIND_MWAITS.CLD		PRW	27-MAY-92
+!
+!	This CLD defines the command for FIND_MWAITS.FOR. The calling Procedure
+!	for this command is;
+!		MWAIT input_file_name
+!			/OUTPUT=output_file_name 	(/OUTPUT=SYS$OUTPUT)
+!			/[NO]COUNT=number		(/COUNT=4)
+!			/[NO]COLPG			(/COLPG)
+!			/[NO]MWAIT			(/MWAIT)
+!			/[NO]CEF			(/NOCEF)
+!			/[NO]PFW			(/NOPFW)
+!			/[NO]LEF			(/NOLEF)
+!			/[NO]LEFO			(/LEFO)
+!			/[NO]HIB			(/NOHIB)
+!			/[NO]HIBO			(/HIBO)
+!			/[NO]SUSP			(/SUSP)
+!			/[NO]SUSPO			(/SUSPO)
+!			/[NO]FPG			(/FPG)
+!			/[NO]COM			(/NOCOM)
+!			/[NO]COMO			(/COMO)
+!			/[NO]CUR			(/NOCUR)
+!			/[NO]SUMMARY			(/NOSUMMARY)
+!
+!	If you include /COUNT=integer then any timeslice that has at least that
+!	number of computable processes will be shown. So /COUNT=5 will show
+!	"5 Computable processes." after the timeslice is processed.
+!
+!	The /SUMMARY will show a summary after each timeslice showing how
+!	many Intactive, Batch, Network and Other processes there were in that
+!	timeslice.
+!	So MWAIT/SUMMARY/NOCOMO/NOSUSP/NOSUSP0/NOHIBO/NOLEFO/NOCOLPG/NOMWAIT/COUNT=9999
+!	will not show any processes, just the summary
+
+
+DEFINE VERB MWAITS
+	IMAGE "PRW_MON:FIND_MWAITS"
+
+	PARAMETER P1
+		LABEL = INFILE
+		PROMPT = "Input File"
+		VALUE (REQUIRED,
+			TYPE = $INFILE)
+
+	QUALIFIER OUTPUT
+		DEFAULT
+		NONNEGATABLE
+		VALUE (TYPE = $OUTFILE,
+			DEFAULT = "SYS$OUTPUT")
+
+	QUALIFIER COUNT
+		DEFAULT
+		VALUE (TYPE = $NUMBER,
+			DEFAULT = 4)
+
+
+	QUALIFIER COLPG
+		DEFAULT
+
+	QUALIFIER MWAIT
+		DEFAULT
+
+	QUALIFIER CEF
+
+	QUALIFIER PFW
+
+	QUALIFIER LEF
+
+	QUALIFIER LEFO
+		DEFAULT
+
+	QUALIFIER HIB
+
+	QUALIFIER HIBO
+		DEFAULT
+
+	QUALIFIER SUSP
+		DEFAULT
+
+	QUALIFIER SUSPO
+		DEFAULT
+
+	QUALIFIER FPG
+		DEFAULT
+
+	QUALIFIER COM
+
+	QUALIFIER COMO
+		DEFAULT
+
+	QUALIFIER CUR
+
+	QUALIFIER SUMMARY
+
+
+
+!
+!	PROCESS_REPLAY.CLD		PRW	04-JUN-92
+!
+!	This CLD defines the command for PROCESS_REPLAY.FOR. The calling
+!	Procedure for this command is;
+!		PROCESS_REPLAY input_file_name process_id
+!			/OUTPUT=output_file_name 	(/OUTPUT=SYS$OUTPUT)
+!			/[NO]LEF			(/NOLEF)
+!			/[NO]STATUS			(/NOSTATUS)
+!
+
+
+DEFINE VERB PROCESS_REPLAY
+	IMAGE "PRW_MON:PROCESS_REPLAY"
+
+	PARAMETER P1
+		LABEL = INFILE
+		PROMPT = "Input File"
+		VALUE (REQUIRED,
+			TYPE = $INFILE)
+
+	PARAMETER P2
+		LABEL = PROCESS_ID
+		PROMPT = "Process Id"
+		VALUE (REQUIRED)
+
+	QUALIFIER OUTPUT
+		DEFAULT
+		NONNEGATABLE
+		VALUE (TYPE = $OUTFILE,
+			DEFAULT = "SYS$OUTPUT")
+
+	QUALIFIER LEF
+
+	QUALIFIER STATUS
+
+!
+!	This CLD defines the command for FIND_COMPUTES.FOR. The calling 
+!	Procedure for this command is;
+!		COMPUTES input_file_name
+!			/OUTPUT=output_file_name 	(/OUTPUT=SYS$OUTPUT)
+!			/[NO]COUNT=number		(/COUNT=0)
+!
+
+
+DEFINE VERB COMPUTES
+	IMAGE "PRW_MON:FIND_COMPUTES"
+
+	PARAMETER P1
+		LABEL = INFILE
+		PROMPT = "Input File"
+		VALUE (REQUIRED,
+			TYPE = $INFILE)
+
+	QUALIFIER OUTPUT
+		DEFAULT
+		NONNEGATABLE
+		VALUE (TYPE = $OUTFILE,
+			DEFAULT = "SYS$OUTPUT")
+
+	QUALIFIER COUNT
+		DEFAULT
+		VALUE (TYPE = $NUMBER,
+			DEFAULT = 0)
